@@ -11,6 +11,10 @@ phases:
   build:
     commands:
       - ng build --prod
+  post_build:
+    commands:
+      - cp appspec.yml dist/my-angular-project/
+      - cp -r deploy-scripts dist/my-angular-project/
 artifacts:
   base-directory: dist/my-angular-project
   files:
